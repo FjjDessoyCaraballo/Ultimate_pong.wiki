@@ -147,7 +147,7 @@ class UserAccount {
 }
 ```
 
-# classes in TypeScript
+# Classes in TypeScript
 
 Classes in CPP worked with `private`, `protected`, and `public` keywords to differentiate elements within a class:
 

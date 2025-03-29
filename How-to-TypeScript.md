@@ -89,3 +89,157 @@ To simplify, do the following first:
 $> npm run dev
 ```
 
+# What are interfaces?
+
+Interfaces are like contracts. One may declare an interface that will declare a bunch of variables that don't have any value. The objective of it is to provide a common _interface_ for classes to follow a standard behavior.
+
+In the below example it should become a bit clearer:
+
+```TypeScript
+interface User {
+	name: string;
+	id: number;
+}
+```
+
+Our interface establishes that whichever variable/class that uses the interface will follow the structure of the interface:
+
+```TypeScript
+const user: User = {
+	name: "Hayes",
+	id: 0,
+};
+```
+
+Here we followed the interface instructions and added `name` and `id`. Also, just like in C++ we are using inheritance to use the interface.
+
+However, if we try to use something that is outside of our "contract":
+
+```TypeScript
+interface User {
+	name: string;
+	id: number;
+}
+
+const user: User = {
+	username: "Hayes",
+	id: 0,
+};
+```
+
+In this case we will have the following error trying to compile:
+
+```bash
+Object literal may only specify known properties, and 'username' does not exist in type 'User'.
+```
+
+Now, classes seem to work differently in TypeScript/JavaScript than C++:
+
+```TypeScript
+class UserAccount {
+	name: string;
+	id: number;
+
+	constructor(name: string, id: number) {
+		this.name = name;
+		this.id = id;
+	}
+}
+```
+
+# classes in TypeScript
+
+Classes in CPP worked with `private`, `protected`, and `public` keywords to differentiate elements within a class:
+
+```cpp
+class Car
+{
+	private:
+		uint32_t _speed;
+		uint8_t _doors;
+		uint8_t _wheels;
+		std::string _engine;
+		std::string _name;
+	public:
+		Car();
+		~Car();
+
+		const getEngines() const;
+		const getWheels() const;
+		const getDoors() const;
+		const getSpeed() const;
+		const getName() const;
+		// [...]
+};
+```
+
+The elements go as a list under the keywords, but in TypeScript/JavaScript:
+
+```Typescript
+class Car {
+    private _speed: number;
+    private _doors: number;
+    private _wheels: number;
+    private _engine: string;
+    private _name: string;
+
+	// this would be the public part. Everything is public by standard in TypeScript classes
+    constructor() {
+        // Initialize properties here
+    }
+    // TypeScript doesn't have destructors like C++
+    // For cleanup, you might use a dispose pattern instead
+    public dispose(): void {
+        // Cleanup code here
+    }
+
+	// here we are using the public keyword
+    public getEngines(): string {
+        return this._engine;
+    }
+
+	// here we are not using the public keyword
+	// both will end up being public because that is the standard.
+    getWheels(): number {
+        return this._wheels;
+    }
+    public getDoors(): number {
+        return this._doors;
+    }
+    public getSpeed(): number {
+        return this._speed;
+    }
+    public getName(): string {
+        return this._name;
+    }
+    // [...]
+```
+
+## Destructors
+
+Unlike CPP, TypeScript doesn't have destructors. If you **need**, you have to implement your own destructor with it's own name.
+
+In CPP we had the following syntax for destructors:
+
+```cpp
+class Car {
+	// [...]
+	public:
+		Car(); // constructor
+		~Car(); // destructor
+}
+```
+
+Whilst in TypeScript we named our own in the previous examples:
+
+```typescript
+class Car {
+	// [...]
+    constructor() {
+		// initialize stuff here
+	};
+    public dispose(): void {
+        // Cleanup code here
+    }
+    // [...]
+```

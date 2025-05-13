@@ -6,7 +6,7 @@ Promises in TypeScript/JavaScript are asynchronous operations, metaphorically si
 2. Fulfilled: operation completed successfully;
 3. Rejected: operation failed.
 
-## Example
+### Example
 
 ```TypeScript
 // Creating a promise
@@ -33,7 +33,7 @@ myPromise
   });
 ```
 
-## Crunching the code into smaller pieces
+### Crunching the code into smaller pieces
 
 ```TypeScript
 const myPromise = new Promise<string>((resolve, reject) => {
@@ -59,5 +59,31 @@ const myPromise = new Promise<string>((resolve, reject) => {
 - `setTimeout(() => {...}, 1000}` this simulates an asynchronous operation that takes 1 second (1000 miliseconds) to complete;
 - `const success = true;` this is a flag that determines if our operation succeeds or fails. It is hardcoded to `true` in this example;
 - The if-else block:
-    - if success is true
-    - if success is false
+    - if `success` is true, we call `resolve("Operation successful!")` which:
+        - Changes the promise state from "pending" to "fulfilled"
+        - Sets the promise result to the string "Operation successful!"
+    - if `success` is false, we call `reject(new Error ("Operation failed!"))` which:
+        - Changes the promise state from "pending" to "rejected"
+        - Sets the promise error to a new Error object with the message "Operation failed!"
+
+```TypeScript
+// using the promise
+myPromise
+    .then((result) => {
+      console.log(result); // handles successful case
+})
+    .catch((error) => {
+      console.error(error); // handles error case
+});
+```
+
+### The Flow of Execution
+
+1. The promise is created and its executor function runs immediately.
+2. Inside the executor, `setTimeout` schedules a function to run after 1 second.
+3. The promise is now in the "pending" state.
+4. The code continues, attaching `.then()` and `.catch()` handlers.
+5. After 1 second, the timeout callback executes.
+6. Since `success` is true, `resolve("Operation successful!")` is called.
+7. This triggers the `.then()` callback, which logs "Operation successful!".
+8. If `success` had been false, the `.catch()` callback would have executed instead.

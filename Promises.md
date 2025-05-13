@@ -1,4 +1,4 @@
-# I Owe U (IOU)
+## I Owe U (IOU)
 
 Promises in TypeScript/JavaScript are asynchronous operations, metaphorically similar to an "IOU". Mainly, they are objects representing value that might not be available yet; they get their values after the promise is completed (or not). A promise consists of three states:
 

@@ -90,5 +90,5 @@ myPromise
 7. This triggers the `.then()` callback, which logs "Operation successful!".
 8. If `success` had been false, the `.catch()` callback would have executed instead.
 
-
-*Source*: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+___
+**Source**: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise

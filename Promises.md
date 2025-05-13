@@ -6,6 +6,8 @@ Promises in TypeScript/JavaScript are asynchronous operations, metaphorically si
 2. Fulfilled: operation completed successfully;
 3. Rejected: operation failed.
 
+![image](https://github.com/user-attachments/assets/32cf373c-efe5-4d87-bb93-fcee3ff4aeef)
+
 ### Example
 
 ```TypeScript
